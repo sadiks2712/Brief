@@ -310,7 +310,7 @@ export function NewProjectClient() {
           validationError={validationError}
           apiError={null}
           hasExistingAnalysis={false}
-          cardTitle="New Project Request"
+          cardTitle="New Brief Request"
           cardDescription="Paste a client request to extract confirmed scope, ambiguities, and missing details into a new project."
           submitLabel="Review brief"
           requireTextToSubmit={true}

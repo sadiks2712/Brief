@@ -159,7 +159,7 @@ function SidebarContent({
 
         {projects.length === 0 ? (
           <p className="rounded-lg border border-dashed border-border bg-background/60 p-3 text-xs text-muted-foreground">
-            No projects yet. Click <strong>+ New Project</strong> to start.
+            No projects yet. Click <strong>+ New Brief</strong> to start.
           </p>
         ) : (
           <ul className="space-y-2" aria-label="Recent projects">

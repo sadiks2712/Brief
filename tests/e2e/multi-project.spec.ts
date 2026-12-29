@@ -44,10 +44,10 @@ test.describe("Multi-Project & Premium Navbar E2E", () => {
     await budgetInput.press("Enter");
     await expect(page.getByText("Project A budget $5,000")).toBeVisible();
 
-    // 3. Create Project B via navbar + New Project and analyse a different request
+    // 3. Create Project B via navbar + New Brief and analyse a different request
     await page
       .getByTestId("workspace-navbar")
-      .getByRole("button", { name: "New Project" })
+      .getByRole("button", { name: "New Brief" })
       .click();
     await page.getByLabel("Project title").fill("Project B");
     await page.getByRole("button", { name: "Student Mobile App" }).click();
@@ -138,7 +138,7 @@ test.describe("Multi-Project & Premium Navbar E2E", () => {
     // Tab 2 creates a second project -> Tab 1 detects newer stored data and warns
     await tab2
       .getByTestId("workspace-navbar")
-      .getByRole("button", { name: "New Project" })
+      .getByRole("button", { name: "New Brief" })
       .click();
     await tab2.getByLabel("Project title").fill("Tab 2 Project");
     await tab2.waitForTimeout(200);
@@ -165,7 +165,7 @@ test.describe("Multi-Project & Premium Navbar E2E", () => {
     await expect(
       tab1
         .getByTestId("workspace-navbar")
-        .getByRole("button", { name: "New Project" })
+        .getByRole("button", { name: "New Brief" })
     ).toBeVisible();
     await expect(
       tab1

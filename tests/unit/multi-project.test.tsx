@@ -88,10 +88,10 @@ describe("Multi-project workspace management", () => {
     fireEvent.change(budgetInput, { target: { value: "Bakery budget $4k" } });
     fireEvent.keyDown(budgetInput, { key: "Enter" });
 
-    // Create Project B via navbar + New Project and analyse different request
+    // Create Project B via navbar + New Brief and analyse different request
     fireEvent.click(
       within(screen.getByTestId("workspace-navbar")).getByRole("button", {
-        name: "New Project",
+        name: "New Brief",
       })
     );
     fireEvent.change(screen.getByLabelText("Project title"), {
@@ -222,7 +222,7 @@ describe("Multi-project workspace management", () => {
     // Switch away to a new Project B while A is still analysing
     fireEvent.click(
       within(screen.getByTestId("workspace-navbar")).getByRole("button", {
-        name: "New Project",
+        name: "New Brief",
       })
     );
     fireEvent.change(screen.getByLabelText("Project title"), {

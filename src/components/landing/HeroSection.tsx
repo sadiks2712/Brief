@@ -159,9 +159,9 @@ export function HeroSection({
               size="sm"
               className="bg-[#FFFCF7] text-[#282331] font-semibold hover:bg-[#F5EFE3] focus-visible:outline-[#F5EFE3]"
             >
-              <Link href="/new" aria-label="New Project">
+              <Link href="/new" aria-label="New Brief">
                 <Plus className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">New Project</span>
+                <span className="hidden sm:inline">New Brief</span>
               </Link>
             </Button>
           </nav>

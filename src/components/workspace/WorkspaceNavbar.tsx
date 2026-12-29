@@ -276,7 +276,7 @@ export function WorkspaceNavbar({
                           className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-primary hover:bg-accent cursor-pointer"
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                          New Project
+                          New Brief
                         </button>
                       ) : null}
                     </div>
@@ -487,25 +487,25 @@ export function WorkspaceNavbar({
               </Link>
             </Button>
 
-            {/* 1. New Project */}
+            {/* 1. New Brief */}
             {onNewProject ? (
               <Button
                 type="button"
                 size="sm"
-                aria-label="New Project"
+                aria-label="New Brief"
                 onClick={() => {
                   setOpenDropdown(null);
                   onNewProject();
                 }}
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">New Project</span>
+                <span className="hidden sm:inline">New Brief</span>
               </Button>
             ) : (
               <Button asChild size="sm">
                 <Link
                   href="/new"
-                  aria-label="New Project"
+                  aria-label="New Brief"
                   onClick={() => {
                     onBeforeNavigate?.();
                     window.dispatchEvent(
@@ -514,7 +514,7 @@ export function WorkspaceNavbar({
                   }}
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">New Project</span>
+                  <span className="hidden sm:inline">New Brief</span>
                 </Link>
               </Button>
             )}

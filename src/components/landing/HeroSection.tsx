@@ -6,8 +6,16 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  FileText,
   HelpCircle,
+  Layers,
+  MousePointerClick,
+  PlayCircle,
   Plus,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -20,7 +28,10 @@ interface HeroSectionProps {
 const CLIENT_MESSAGE_PARTS = [
   { text: "Build a ", key: null as HeroHighlightKey },
   { text: "modern", key: "unclear" as HeroHighlightKey },
-  { text: " website for my bakery. Include a menu and ", key: null as HeroHighlightKey },
+  {
+    text: " website for my bakery. Include a menu and ",
+    key: null as HeroHighlightKey,
+  },
   { text: "contact form", key: "confirmed" as HeroHighlightKey },
   { text: ". Finish before the festival.", key: null as HeroHighlightKey },
 ];
@@ -30,6 +41,7 @@ const RESULT_CARDS: Array<{
   statusWord: string;
   itemTitle: string;
   quoteHint: string;
+  cardBgClass: string;
   statusColorClass: string;
   Icon: typeof CheckCircle2;
 }> = [
@@ -38,6 +50,7 @@ const RESULT_CARDS: Array<{
     statusWord: "Confirmed",
     itemTitle: "Contact form",
     quoteHint: "Quoted in request",
+    cardBgClass: "bg-[#EBF5F0] border-[#1B6B48]/25",
     statusColorClass: "text-[#1B6B48]",
     Icon: CheckCircle2,
   },
@@ -46,6 +59,7 @@ const RESULT_CARDS: Array<{
     statusWord: "Unclear",
     itemTitle: "Modern",
     quoteHint: "Needs examples",
+    cardBgClass: "bg-[#FBF4E6] border-[#8A5F14]/25",
     statusColorClass: "text-[#8A5F14]",
     Icon: AlertTriangle,
   },
@@ -54,6 +68,7 @@ const RESULT_CARDS: Array<{
     statusWord: "Missing",
     itemTitle: "Budget",
     quoteHint: "No quote in message",
+    cardBgClass: "bg-[#FAECEB] border-[#A84340]/25",
     statusColorClass: "text-[#A84340]",
     Icon: HelpCircle,
   },
@@ -69,26 +84,80 @@ export function HeroSection({
   const activeKey = hoverKey ?? focusKey ?? selectedKey;
 
   return (
-    <header className="bg-[#2A1F36] text-[#F5EFE3] px-4 py-7 sm:px-6 lg:py-16">
-      <div className="mx-auto max-w-6xl space-y-6 lg:space-y-10">
+    <header className="relative overflow-hidden bg-[#2A1F36] text-[#F5EFE3]">
+      {/* Subtle atmospheric radial depth behind right visual */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-10 h-[420px] w-[420px] rounded-full bg-[#68478A]/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 bottom-0 h-[320px] w-[320px] rounded-full bg-[#49345D]/35 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-4 pt-5 pb-14 sm:px-6 sm:pt-6 lg:pb-20">
+        {/* Top Horizontal Nav */}
         <div className="flex items-center justify-between gap-4">
-          <span className="font-serif text-lg font-semibold tracking-tight text-[#F5EFE3]">
-            BriefReady
-          </span>
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-2 rounded-lg px-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5EFE3]"
+          >
+            <Layers className="h-5 w-5 text-[#E8DFEF]" aria-hidden="true" />
+            <span className="font-serif text-lg font-semibold tracking-tight text-[#F5EFE3]">
+              BriefReady
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Landing sections"
+            className="hidden lg:flex items-center gap-1 text-sm"
+          >
+            <a
+              href="#top"
+              className="rounded-full bg-[#5A3F73]/75 px-3.5 py-1.5 font-medium text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
+            >
+              Home
+            </a>
+            {hasHowItWorksSection ? (
+              <a
+                href="#how-it-works"
+                className="rounded-full px-3.5 py-1.5 font-medium text-[#C9BFD3] transition-colors hover:text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
+              >
+                How It Works
+              </a>
+            ) : null}
+            <a
+              href="#features"
+              className="rounded-full px-3.5 py-1.5 font-medium text-[#C9BFD3] transition-colors hover:text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
+            >
+              Features
+            </a>
+            <a
+              href="#use-cases"
+              className="rounded-full px-3.5 py-1.5 font-medium text-[#C9BFD3] transition-colors hover:text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
+            >
+              Use Cases
+            </a>
+          </nav>
+
           <nav
             aria-label="Primary navigation"
-            className="flex items-center gap-3 sm:gap-4"
+            className="flex shrink-0 items-center gap-3"
           >
             <Link
               href="/workspace"
-              className="rounded-md px-1.5 py-1 text-sm font-medium text-[#C9BFD3] underline-offset-4 hover:text-[#F5EFE3] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5EFE3]"
+              className="rounded-md px-1.5 py-1 text-xs sm:text-sm font-medium text-[#E8DFEF] underline-offset-4 hover:text-[#FFFCF7] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5EFE3]"
             >
               Open Workspace
             </Link>
+            <span
+              aria-hidden="true"
+              className="hidden sm:inline-block h-4 w-px bg-[#F5EFE3]/20"
+            />
             <Button
               asChild
               size="sm"
-              className="bg-[#F5EFE3] text-[#49345D] font-semibold hover:bg-[#FFFCF7] focus-visible:outline-[#F5EFE3]"
+              className="bg-[#FFFCF7] text-[#282331] font-semibold hover:bg-[#F5EFE3] focus-visible:outline-[#F5EFE3]"
             >
               <Link href="/new" aria-label="New Project">
                 <Plus className="h-4 w-4" aria-hidden="true" />
@@ -98,169 +167,266 @@ export function HeroSection({
           </nav>
         </div>
 
-        <div className="hero-entrance grid gap-8 lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] lg:items-center lg:gap-10">
-          {/* Left column (~45%): Core message and CTAs */}
-          <div className="min-w-0 space-y-4 sm:space-y-5">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#C9BFD3]">
-              Project brief review
-            </p>
-            <h1 className="font-serif text-[36px] leading-[1.1] font-semibold tracking-tight text-[#F5EFE3] lg:text-[56px] lg:leading-[1.06]">
+        {/* Two-Column Hero Content */}
+        <div className="hero-entrance mt-8 lg:mt-14 grid gap-10 lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] lg:items-center lg:gap-12">
+          {/* Left column (~45%): Headline, supporting copy, CTAs, feature bullets */}
+          <div className="min-w-0 space-y-5">
+            <div className="flex items-center gap-3">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#C9BFD3]">
+                Project brief review
+              </p>
+              <span
+                aria-hidden="true"
+                className="h-px w-16 bg-[#C9BFD3]/40"
+              />
+            </div>
+
+            <h1 className="font-serif text-[36px] leading-[1.08] font-semibold tracking-tight text-[#F5EFE3] lg:text-[56px] lg:leading-[1.05]">
               Clarity before commitment.
             </h1>
-            <p className="max-w-xl font-sans text-base leading-relaxed text-[#C9BFD3]">
+
+            <p className="max-w-lg font-sans text-base leading-relaxed text-[#C9BFD3]">
               Paste a client&apos;s request. See what&apos;s confirmed,
               what&apos;s unclear and what&apos;s missing before you quote.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Button
                 asChild
                 size="lg"
-                className="bg-[#F5EFE3] text-[#49345D] font-semibold hover:bg-[#FFFCF7] focus-visible:outline-[#F5EFE3]"
+                className="bg-[#FFFCF7] text-[#282331] font-semibold shadow-sm hover:bg-[#F5EFE3] focus-visible:outline-[#F5EFE3]"
               >
                 <Link href="/workspace">
+                  <Sparkles
+                    className="h-4 w-4 text-[#49345D]"
+                    aria-hidden="true"
+                  />
                   Analyze a request
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
 
               {hasHowItWorksSection ? (
-                <a
-                  href="#how-it-works"
-                  className="rounded-md px-1.5 py-1 text-sm font-medium text-[#F5EFE3] underline underline-offset-4 hover:text-[#C9BFD3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5EFE3]"
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="border-[#F5EFE3]/30 bg-[#352646]/70 text-[#F5EFE3] hover:bg-[#49345D] hover:text-[#FFFCF7] focus-visible:outline-[#F5EFE3]"
                 >
-                  See how it works
-                </a>
+                  <a href="#how-it-works">
+                    <PlayCircle className="h-4 w-4" aria-hidden="true" />
+                    See how it works
+                  </a>
+                </Button>
               ) : null}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs text-[#C9BFD3]">
+              <span className="inline-flex items-center gap-1.5">
+                <Zap className="h-3.5 w-3.5 text-[#E8DFEF]" aria-hidden="true" />
+                Get instant brief audit
+              </span>
+              <span
+                aria-hidden="true"
+                className="hidden sm:inline-block h-3.5 w-px bg-[#F5EFE3]/20"
+              />
+              <span className="inline-flex items-center gap-1.5">
+                <Target
+                  className="h-3.5 w-3.5 text-[#E8DFEF]"
+                  aria-hidden="true"
+                />
+                Spot missing details
+              </span>
+              <span
+                aria-hidden="true"
+                className="hidden sm:inline-block h-3.5 w-px bg-[#F5EFE3]/20"
+              />
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck
+                  className="h-3.5 w-3.5 text-[#E8DFEF]"
+                  aria-hidden="true"
+                />
+                Reduce rework &amp; revisions
+              </span>
             </div>
           </div>
 
-          {/* Right column (~55%): Interactive HTML/CSS product visual */}
+          {/* Right column (~55%): Layered angled frame + Interactive Example Card */}
           <div
-            className="min-w-0 space-y-3"
+            className="relative min-w-0 py-3 sm:px-2"
             aria-label="Example brief review"
             data-testid="hero-example-visual"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium uppercase tracking-widest text-[#C9BFD3]">
-                Example
-              </span>
-              <span className="text-xs text-[#C9BFD3]">
-                Hover, focus, or tap a result
-              </span>
+            {/* Accent sparkle dashes at top-right */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:flex absolute -top-2 right-1 gap-1.5 text-[#E8DFEF]/80"
+            >
+              <span className="h-2.5 w-0.5 rotate-12 rounded-full bg-current" />
+              <span className="h-3.5 w-0.5 rotate-[32deg] rounded-full bg-current" />
+              <span className="h-2 w-0.5 rotate-[55deg] rounded-full bg-current translate-y-1.5" />
             </div>
 
+            {/* Subtle rotated purple backing layers */}
             <div
-              className="rounded-[12px] border border-[#F5EFE3]/15 bg-[#FFFCF7] p-4 sm:p-5 text-[#282331] shadow-sm space-y-4"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#E8DFEF]/15 bg-[#533A6B]/45 -rotate-2"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#E8DFEF]/15 bg-[#3D2B52]/55 rotate-1"
+            />
+
+            {/* Foreground white/cream Example card */}
+            <div
+              className="relative overflow-hidden rounded-[16px] border border-[#E4DDD0] bg-[#FFFCF7] text-[#282331] shadow-xl"
               onMouseLeave={() => setHoverKey(null)}
             >
-              {/* Client message card */}
-              <div className="space-y-1.5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#635D6B]">
-                  Client message
-                </p>
-                <p
-                  className="font-sans text-sm leading-relaxed text-[#282331] sm:text-[15px]"
-                  data-testid="hero-example-message"
-                >
-                  &ldquo;
-                  {CLIENT_MESSAGE_PARTS.map((part, idx) => {
-                    if (!part.key) {
-                      return (
-                        <React.Fragment key={idx}>{part.text}</React.Fragment>
-                      );
-                    }
-                    const isHighlighted =
-                      activeKey === null
-                        ? true
-                        : activeKey === part.key;
-
-                    return (
-                      <mark
-                        key={idx}
-                        data-highlight-key={part.key}
-                        data-active={isHighlighted ? "true" : "false"}
-                        className={`rounded px-1 py-0.5 transition-colors ${
-                          isHighlighted
-                            ? "bg-[#E8DFEF] text-[#282331] font-medium ring-1 ring-[#49345D]/40"
-                            : "bg-transparent text-[#282331]"
-                        }`}
-                      >
-                        {part.text}
-                      </mark>
-                    );
-                  })}
-                  &rdquo;
-                </p>
-                {activeKey === "missing" ? (
-                  <p className="text-xs font-medium text-[#A84340]">
-                    Missing: no quote in the message for Budget.
-                  </p>
-                ) : null}
+              {/* Card top bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4DDD0] bg-[#F5EFE3]/70 px-4 py-3 sm:px-5">
+                <div className="flex items-center gap-2">
+                  <FileText
+                    className="h-4 w-4 text-[#49345D]"
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[#49345D]">
+                    Example
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8DFEF] px-2.5 py-1 text-[11px] font-medium text-[#49345D]">
+                  <MousePointerClick className="h-3 w-3" aria-hidden="true" />
+                  Hover, focus, or tap a result
+                </span>
               </div>
 
-              {/* Three result cards */}
-              <div className="grid gap-2.5 sm:grid-cols-3">
-                {RESULT_CARDS.map((card) => {
-                  const isSelected = activeKey === card.key;
-                  const Icon = card.Icon;
-
-                  return (
-                    <button
-                      key={card.key}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onMouseEnter={() => {
-                        setHoverKey(card.key);
-                        setFocusKey(null);
-                      }}
-                      onFocus={() => {
-                        setFocusKey(card.key);
-                        setHoverKey(null);
-                      }}
-                      onBlur={(e) => {
-                        if (
-                          !e.currentTarget.parentElement?.contains(
-                            e.relatedTarget as Node | null
-                          )
-                        ) {
-                          setFocusKey(null);
-                        }
-                      }}
-                      onClick={() => {
-                        setFocusKey(null);
-                        setHoverKey(null);
-                        setSelectedKey((prev) =>
-                          prev === card.key && hoverKey !== card.key
-                            ? null
-                            : card.key
+              <div className="p-4 sm:p-5 space-y-4">
+                {/* Client message */}
+                <div className="space-y-1.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#635D6B]">
+                    Client message
+                  </p>
+                  <p
+                    className="font-sans text-sm leading-relaxed text-[#282331] sm:text-[15px]"
+                    data-testid="hero-example-message"
+                  >
+                    &ldquo;
+                    {CLIENT_MESSAGE_PARTS.map((part, idx) => {
+                      if (!part.key) {
+                        return (
+                          <React.Fragment key={idx}>
+                            {part.text}
+                          </React.Fragment>
                         );
-                      }}
-                      className={`w-full rounded-[12px] border bg-[#FFFCF7] p-3 text-left text-[#282331] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#49345D] ${
-                        isSelected
-                          ? "border-[#49345D] bg-[#E8DFEF]/35"
-                          : "border-[#E4DDD0] hover:border-[#49345D]/50"
-                      }`}
-                    >
-                      <div
-                        className={`flex items-center gap-1.5 text-xs font-semibold ${card.statusColorClass}`}
+                      }
+                      const isHighlighted =
+                        activeKey === null ? true : activeKey === part.key;
+
+                      return (
+                        <mark
+                          key={idx}
+                          data-highlight-key={part.key}
+                          data-active={isHighlighted ? "true" : "false"}
+                          className={`rounded-md px-1.5 py-0.5 transition-colors ${
+                            isHighlighted
+                              ? "bg-[#E8DFEF] text-[#282331] font-medium ring-1 ring-[#49345D]/35"
+                              : "bg-transparent text-[#282331]"
+                          }`}
+                        >
+                          {part.text}
+                        </mark>
+                      );
+                    })}
+                    &rdquo;
+                  </p>
+                  {activeKey === "missing" ? (
+                    <p className="text-xs font-medium text-[#A84340]">
+                      Missing: no quote in the message for Budget.
+                    </p>
+                  ) : null}
+                </div>
+
+                {/* Three result cards */}
+                <div className="grid gap-2.5 sm:grid-cols-3">
+                  {RESULT_CARDS.map((card) => {
+                    const isSelected = activeKey === card.key;
+                    const Icon = card.Icon;
+
+                    return (
+                      <button
+                        key={card.key}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onMouseEnter={() => {
+                          setHoverKey(card.key);
+                          setFocusKey(null);
+                        }}
+                        onFocus={() => {
+                          setFocusKey(card.key);
+                          setHoverKey(null);
+                        }}
+                        onBlur={(e) => {
+                          if (
+                            !e.currentTarget.parentElement?.contains(
+                              e.relatedTarget as Node | null
+                            )
+                          ) {
+                            setFocusKey(null);
+                          }
+                        }}
+                        onClick={() => {
+                          setFocusKey(null);
+                          setHoverKey(null);
+                          setSelectedKey((prev) =>
+                            prev === card.key && hoverKey !== card.key
+                              ? null
+                              : card.key
+                          );
+                        }}
+                        className={`w-full rounded-[12px] border p-3 text-left text-[#282331] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#49345D] ${
+                          card.cardBgClass
+                        } ${
+                          isSelected
+                            ? "ring-2 ring-[#49345D] shadow-sm"
+                            : "hover:shadow-xs"
+                        }`}
                       >
-                        <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{card.statusWord}</span>
-                      </div>
-                      <p className="mt-1 font-sans text-sm font-semibold text-[#282331]">
-                        {card.itemTitle}
-                      </p>
-                      <p className="mt-0.5 text-xs text-[#635D6B]">
-                        {card.quoteHint}
-                      </p>
-                    </button>
-                  );
-                })}
+                        <div
+                          className={`flex items-center gap-1.5 text-xs font-semibold ${card.statusColorClass}`}
+                        >
+                          <Icon
+                            className="h-3.5 w-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{card.statusWord}</span>
+                        </div>
+                        <p className="mt-1.5 font-sans text-sm font-semibold text-[#282331]">
+                          {card.itemTitle}
+                        </p>
+                        <p className="mt-0.5 text-xs text-[#635D6B]">
+                          {card.quoteHint}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Soft curved transition into page background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative h-6 sm:h-9 w-full overflow-hidden"
+      >
+        <svg
+          viewBox="0 0 1440 48"
+          preserveAspectRatio="none"
+          className="h-full w-full fill-background"
+        >
+          <path d="M0,48 L0,16 Q720,48 1440,16 L1440,48 Z" />
+        </svg>
       </div>
     </header>
   );

@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-primary: #49345D;
+  --brand-primary-foreground: #FFFCF7;
+  --brand-primary-hover: #3B294D;
+  --brand-background: #FFFCF7;
+  --brand-cream: #F5EFE3;
+  --brand-cream-hover: #ECE4D4;
+  --brand-lavender: #E8DFEF;
+  --brand-text: #282331;
+  --brand-muted: #635D6B;
+  --status-confirmed: #1B6B48;
+  --status-confirmed-bg: #EBF5F0;
+  --status-unclear: #8A5F14;
+  --status-unclear-bg: #FBF4E6;
+  --status-missing: #A84340;
+  --status-missing-bg: #FAECEB;
+  --surface-dark: #2A1F36;
+  --text-on-dark: #F5EFE3;
+  --muted-on-dark: #C9BFD3;
+  --border-subtle: #E4DDD0;
+  --radius-card: 12px;
+}
+
+.dark {
+  --brand-primary: #D8C7EA;
+  --brand-primary-foreground: #1B1424;
+  --brand-primary-hover: #E8DFEF;
+  --brand-background: #181220;
+  --brand-cream: #231B2F;
+  --brand-cream-hover: #2E243D;
+  --brand-lavender: #382B4A;
+  --brand-text: #F5EFE3;
+  --brand-muted: #C9BFD3;
+  --status-confirmed: #6EE7B7;
+  --status-confirmed-bg: #143026;
+  --status-unclear: #FCD34D;
+  --status-unclear-bg: #322512;
+  --status-missing: #FCA5A5;
+  --status-missing-bg: #3A1B20;
+  --surface-dark: #130E1B;
+  --text-on-dark: #F5EFE3;
+  --muted-on-dark: #C9BFD3;
+  --border-subtle: #3A2E4B;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--brand-background);
+  --color-foreground: var(--brand-text);
+  --color-primary: var(--brand-primary);
+  --color-primary-foreground: var(--brand-primary-foreground);
+  --color-secondary: var(--brand-cream);
+  --color-secondary-foreground: var(--brand-text);
+  --color-accent: var(--brand-lavender);
+  --color-accent-foreground: var(--brand-text);
+  --color-muted: var(--brand-cream);
+  --color-muted-foreground: var(--brand-muted);
+  --color-border: var(--border-subtle);
+  --color-confirmed: var(--status-confirmed);
+  --color-confirmed-bg: var(--status-confirmed-bg);
+  --color-unclear: var(--status-unclear);
+  --color-unclear-bg: var(--status-unclear-bg);
+  --color-missing: var(--status-missing);
+  --color-missing-bg: var(--status-missing-bg);
+  --color-dark-surface: var(--surface-dark);
+  --color-on-dark: var(--text-on-dark);
+  --color-muted-on-dark: var(--muted-on-dark);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --radius-card: var(--radius-card);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--brand-background);
+  color: var(--brand-text);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--brand-background);
+  color: var(--brand-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-serif);
+}
+
+::selection {
+  background-color: var(--brand-lavender);
+  color: var(--brand-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-entrance {
+  animation: heroFadeUp 420ms ease-out both;
+}
+
+@keyframes indeterminateSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.analysis-indeterminate-bar {
+  animation: indeterminateSlide 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
 }

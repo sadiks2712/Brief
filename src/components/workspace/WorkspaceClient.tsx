@@ -1285,7 +1285,7 @@ export function WorkspaceClient() {
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 print:hidden"
+        className="mx-auto w-full max-w-[1440px] flex-1 px-3 py-4 sm:px-6 sm:py-6 print:hidden"
       >
         <div className="space-y-4">
           <div className="sr-only" aria-live="polite" role="status">
@@ -1384,12 +1384,12 @@ export function WorkspaceClient() {
               </div>
 
               {/* Single-DOM Responsive Split View */}
-              <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-6">
+              <div className="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-6">
                 <section
                   aria-label="Client Request Source"
                   className={`${
                     showSourceOnMobile ? "block" : "hidden"
-                  } lg:block lg:sticky lg:top-24 space-y-4`}
+                  } lg:block lg:sticky lg:top-24 min-w-0 space-y-4`}
                 >
                   {currentAnalysis && !currentIsEditingSource ? (
                     <div className="space-y-3">
@@ -1493,7 +1493,7 @@ export function WorkspaceClient() {
                   aria-label="Analysis and Project Brief"
                   className={`${
                     showResultsOnMobile ? "block" : "hidden"
-                  } lg:block space-y-4`}
+                  } lg:block min-w-0 space-y-4`}
                 >
                   {currentPendingReanalysis ? (
                     <ReanalysisBanner
@@ -1541,36 +1541,39 @@ export function WorkspaceClient() {
                           }
                         }}
                       >
-                        <TabsList className="flex flex-wrap h-auto">
-                          <TabsTrigger value="results">
+                        <TabsList className="grid w-full grid-cols-2 sm:inline-flex sm:w-auto sm:flex-wrap h-auto">
+                          <TabsTrigger value="results" className="text-xs sm:text-sm px-2.5 sm:px-3">
                             <LayoutList
-                              className="h-4 w-4"
+                              className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0"
                               aria-hidden="true"
                             />
-                            Analysis Results
+                            <span className="truncate">Analysis Results</span>
                           </TabsTrigger>
-                          <TabsTrigger value="brief">
+                          <TabsTrigger value="brief" className="text-xs sm:text-sm px-2.5 sm:px-3">
                             <FileCheck2
-                              className="h-4 w-4"
+                              className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0"
                               aria-hidden="true"
                             />
-                            Project Brief
+                            <span className="truncate">Project Brief</span>
                           </TabsTrigger>
-                          <TabsTrigger value="questions">
+                          <TabsTrigger value="questions" className="text-xs sm:text-sm px-2.5 sm:px-3">
                             <MessageSquareQuote
-                              className="h-4 w-4"
+                              className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0"
                               aria-hidden="true"
                             />
-                            Client Questions (
-                            {currentAnalysis.questions.length})
+                            <span className="truncate">
+                              Client Questions ({currentAnalysis.questions.length})
+                            </span>
                           </TabsTrigger>
-                          <TabsTrigger value="checklist">
+                          <TabsTrigger value="checklist" className="text-xs sm:text-sm px-2.5 sm:px-3">
                             <CheckSquare
-                              className="h-4 w-4"
+                              className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0"
                               aria-hidden="true"
                             />
-                            Checklist ({completedChecklistCount}/
-                            {currentChecklist.length})
+                            <span className="truncate">
+                              Checklist ({completedChecklistCount}/
+                              {currentChecklist.length})
+                            </span>
                           </TabsTrigger>
                         </TabsList>
                       </Tabs>

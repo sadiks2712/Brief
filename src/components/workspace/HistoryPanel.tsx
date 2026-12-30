@@ -160,7 +160,7 @@ export function HistoryPanel({
                         aria-label="Rename saved project"
                         value={renameDraft}
                         onChange={(e) => setRenameDraft(e.target.value)}
-                        className="flex-1"
+                        className="min-w-0 flex-1 basis-40"
                       />
                       <Button type="button" size="sm" onClick={handleCommitRename}>
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />

@@ -412,7 +412,7 @@ export function ProjectSidebar({
       </aside>
 
       <Dialog open={mobileOpen} onOpenChange={onMobileOpenChange}>
-        <DialogContent className="left-0 top-0 h-full max-w-xs translate-x-0 translate-y-0 rounded-none rounded-r-[12px] p-4">
+        <DialogContent className="left-0 top-0 h-full max-h-none w-[min(20rem,calc(100vw-2rem))] max-w-xs translate-x-0 translate-y-0 rounded-none rounded-r-[12px] p-3.5 sm:p-4">
           <DialogTitle className="sr-only">Projects</DialogTitle>
           <DialogDescription className="sr-only">
             Switch, rename, or delete projects.

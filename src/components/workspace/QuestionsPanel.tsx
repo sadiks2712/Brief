@@ -127,7 +127,7 @@ export function QuestionsPanel({
           </div>
         </CardHeader>
         <CardContent className="pt-0">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
             <Input
               aria-label="Add a custom client question"
               placeholder="Add another question to ask the client..."
@@ -139,22 +139,24 @@ export function QuestionsPanel({
                   handleAddQuestion();
                 }
               }}
-              className="flex-1 min-w-[200px]"
+              className="min-w-0 w-full sm:w-auto sm:flex-1 sm:min-w-[200px]"
             />
-            <select
-              aria-label="New question priority"
-              value={newPriority}
-              onChange={(e) => setNewPriority(e.target.value as Priority)}
-              className="h-10 rounded-lg border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-primary"
-            >
-              <option value="high">High priority</option>
-              <option value="medium">Medium priority</option>
-              <option value="low">Low priority</option>
-            </select>
-            <Button type="button" variant="secondary" size="sm" onClick={handleAddQuestion}>
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              Add question
-            </Button>
+            <div className="flex items-center gap-2">
+              <select
+                aria-label="New question priority"
+                value={newPriority}
+                onChange={(e) => setNewPriority(e.target.value as Priority)}
+                className="h-10 min-w-0 flex-1 sm:flex-initial rounded-lg border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <option value="high">High priority</option>
+                <option value="medium">Medium priority</option>
+                <option value="low">Low priority</option>
+              </select>
+              <Button type="button" variant="secondary" size="sm" onClick={handleAddQuestion} className="shrink-0">
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                Add question
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -233,7 +235,7 @@ export function QuestionsPanel({
                         aria-label="Edit client question text"
                         value={editDraft}
                         onChange={(e) => setEditDraft(e.target.value)}
-                        className="flex-1"
+                        className="min-w-0 flex-1 basis-44"
                       />
                       <Button
                         type="button"
@@ -253,7 +255,7 @@ export function QuestionsPanel({
                     </div>
                   ) : (
                     <p
-                      className={`text-sm font-medium text-foreground ${
+                      className={`text-sm font-medium text-foreground break-words ${
                         q.answered ? "line-through text-muted-foreground" : ""
                       }`}
                     >
@@ -262,7 +264,7 @@ export function QuestionsPanel({
                   )}
 
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-                    <span>Why ask: {q.reason}</span>
+                    <span className="min-w-0 break-words">Why ask: {q.reason}</span>
                     <label className="inline-flex items-center gap-1.5 text-foreground cursor-pointer">
                       <input
                         type="checkbox"

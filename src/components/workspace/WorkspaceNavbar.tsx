@@ -25,6 +25,7 @@ import {
   Sun,
   Trash2,
   Upload,
+  X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -206,25 +207,25 @@ export function WorkspaceNavbar({
         data-testid="workspace-navbar"
         className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur print:hidden"
       >
-        <div className="mx-auto flex h-[70px] max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
+        <div className="mx-auto flex h-16 sm:h-[70px] max-w-[1440px] items-center justify-between gap-1.5 px-2.5 sm:gap-4 sm:px-6">
           {/* LEFT SECTION: Logo, Brand Name, Project Selector */}
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-3">
             <Link
               href="/"
               onClick={onBeforeNavigate}
-              className="flex shrink-0 items-center gap-2 rounded-lg px-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-lg px-0.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#49345D] text-[#F5EFE3] shadow-xs">
-                <FileCheck2 className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#49345D] text-[#F5EFE3] shadow-xs">
+                <FileCheck2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
               </span>
-              <span className="font-serif text-lg font-semibold tracking-tight text-foreground">
+              <span className="font-serif text-[15px] sm:text-lg font-semibold tracking-tight text-foreground">
                 BriefReady
               </span>
             </Link>
 
             {/* Compact Current Project Selector Dropdown */}
             {currentRoute === "workspace" ? (
-              <div className="relative min-w-0">
+              <div className="relative min-w-0 flex-1 sm:flex-initial">
                 <button
                   type="button"
                   data-testid="project-selector-trigger"
@@ -236,7 +237,7 @@ export function WorkspaceNavbar({
                       prev === "project" ? null : "project"
                     )
                   }
-                  className="flex max-w-[155px] sm:max-w-[240px] items-center gap-1.5 rounded-lg border border-border bg-secondary/70 px-2.5 py-1.5 text-xs sm:text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
+                  className="flex w-full max-w-[140px] min-[420px]:max-w-[180px] sm:w-auto sm:max-w-[240px] items-center gap-1 sm:gap-1.5 rounded-lg border border-border bg-secondary/70 px-2 py-1.5 sm:px-2.5 text-xs sm:text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
                 >
                   <FolderOpen
                     className="h-3.5 w-3.5 shrink-0 text-primary"
@@ -259,7 +260,7 @@ export function WorkspaceNavbar({
                     role="menu"
                     aria-label="Project selector"
                     data-testid="project-selector-menu"
-                    className="absolute left-0 top-[calc(100%+8px)] z-50 w-72 sm:w-80 rounded-[12px] border border-border bg-background p-2 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150"
+                    className="nav-panel-animate fixed inset-x-3 top-[68px] z-50 max-h-[calc(100dvh-84px)] overflow-y-auto rounded-[12px] border border-border bg-background p-2 shadow-lg sm:absolute sm:inset-x-auto sm:left-0 sm:top-[calc(100%+8px)] sm:w-80 sm:max-h-none sm:overflow-visible"
                   >
                     <div className="flex items-center justify-between px-2 py-1.5">
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -458,10 +459,10 @@ export function WorkspaceNavbar({
             />
           ) : null}
 
-          {/* RIGHT SECTION: + New Project, Share, Export dropdown, Theme toggle */}
+          {/* RIGHT SECTION: + New Brief, Share, Export dropdown, Theme toggle */}
           <nav
             aria-label="Workspace navigation"
-            className="flex shrink-0 items-center gap-1.5 sm:gap-2"
+            className="flex shrink-0 items-center gap-1 sm:gap-2"
           >
             {copiedFeedback ? (
               <span
@@ -546,7 +547,7 @@ export function WorkspaceNavbar({
                   <div
                     role="menu"
                     aria-label="Share options"
-                    className="absolute right-0 top-[calc(100%+8px)] z-50 w-56 rounded-[12px] border border-border bg-background p-1.5 shadow-lg"
+                    className="nav-panel-animate absolute right-0 top-[calc(100%+8px)] z-50 w-56 max-w-[calc(100vw-1.5rem)] rounded-[12px] border border-border bg-background p-1.5 shadow-lg"
                   >
                     <button
                       type="button"
@@ -617,7 +618,7 @@ export function WorkspaceNavbar({
                   <div
                     role="menu"
                     aria-label="Export options"
-                    className="absolute right-0 top-[calc(100%+8px)] z-50 w-56 rounded-[12px] border border-border bg-background p-1.5 shadow-lg"
+                    className="nav-panel-animate absolute right-0 top-[calc(100%+8px)] z-50 w-56 max-w-[calc(100vw-1.5rem)] rounded-[12px] border border-border bg-background p-1.5 shadow-lg"
                   >
                     <button
                       type="button"
@@ -730,7 +731,11 @@ export function WorkspaceNavbar({
                 size="icon"
                 variant="outline"
                 className="h-8 w-8"
-                aria-label="More workspace actions"
+                aria-label={
+                  openDropdown === "mobile"
+                    ? "Close workspace actions"
+                    : "More workspace actions"
+                }
                 aria-haspopup="menu"
                 aria-expanded={openDropdown === "mobile"}
                 onClick={() =>
@@ -739,14 +744,18 @@ export function WorkspaceNavbar({
                   )
                 }
               >
-                <Menu className="h-4 w-4" aria-hidden="true" />
+                {openDropdown === "mobile" ? (
+                  <X className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-4 w-4" aria-hidden="true" />
+                )}
               </Button>
 
               {openDropdown === "mobile" ? (
                 <div
                   role="menu"
                   aria-label="More actions"
-                  className="absolute right-0 top-[calc(100%+8px)] z-50 w-56 rounded-[12px] border border-border bg-background p-1.5 shadow-lg"
+                  className="nav-panel-animate absolute right-0 top-[calc(100%+8px)] z-50 w-56 max-w-[calc(100vw-1.5rem)] rounded-[12px] border border-border bg-background p-1.5 shadow-lg"
                 >
                   <Link
                     href="/"

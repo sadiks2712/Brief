@@ -174,7 +174,7 @@ export function AnalysisProcessingView({
     >
       <CardHeader className="pb-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <div
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                 phase === "success"
@@ -188,13 +188,13 @@ export function AnalysisProcessingView({
                 <ActiveIcon className="h-5 w-5 animate-pulse" aria-hidden="true" />
               )}
             </div>
-            <div>
-              <CardTitle className="text-lg">
+            <div className="min-w-0">
+              <CardTitle className="text-base sm:text-lg break-words">
                 {phase === "success"
                   ? `Analysis ready for “${projectName}”`
                   : `Reviewing “${projectName}”`}
               </CardTitle>
-              <p className="text-sm font-medium text-primary">
+              <p className="text-xs sm:text-sm font-medium text-primary">
                 {phase === "success"
                   ? "All checks complete. Opening your project brief..."
                   : activeStage.statusText}
@@ -240,7 +240,7 @@ export function AnalysisProcessingView({
         </div>
       </CardHeader>
 
-      <CardContent className="pt-0">
+      <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
         <ol className="grid gap-2 sm:grid-cols-2">
           {ANALYSIS_STAGES.map((stage, idx) => {
             const isCompleted = phase === "success" || idx < effectiveStage;

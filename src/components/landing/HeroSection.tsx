@@ -9,12 +9,14 @@ import {
   FileText,
   HelpCircle,
   Layers,
+  Menu,
   MousePointerClick,
   PlayCircle,
   Plus,
   ShieldCheck,
   Sparkles,
   Target,
+  X,
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -80,6 +82,34 @@ export function HeroSection({
   const [hoverKey, setHoverKey] = React.useState<HeroHighlightKey>(null);
   const [focusKey, setFocusKey] = React.useState<HeroHighlightKey>(null);
   const [selectedKey, setSelectedKey] = React.useState<HeroHighlightKey>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const headerNavRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        headerNavRef.current &&
+        !headerNavRef.current.contains(event.target as Node)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   const activeKey = hoverKey ?? focusKey ?? selectedKey;
 
@@ -95,106 +125,184 @@ export function HeroSection({
         className="pointer-events-none absolute -left-24 bottom-0 h-[320px] w-[320px] rounded-full bg-[#49345D]/35 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-5 pb-14 sm:px-6 sm:pt-6 lg:pb-20">
+      <div className="relative mx-auto max-w-6xl px-4 pt-4 pb-12 sm:px-6 sm:pt-6 sm:pb-14 lg:pb-20">
         {/* Top Horizontal Nav */}
-        <div className="flex items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="flex shrink-0 items-center gap-2 rounded-lg px-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5EFE3]"
-          >
-            <Layers className="h-5 w-5 text-[#E8DFEF]" aria-hidden="true" />
-            <span className="font-serif text-lg font-semibold tracking-tight text-[#F5EFE3]">
-              BriefReady
-            </span>
-          </Link>
-
-          <nav
-            aria-label="Landing sections"
-            className="hidden lg:flex items-center gap-1 text-sm"
-          >
-            <a
-              href="#top"
-              className="rounded-full bg-[#5A3F73]/75 px-3.5 py-1.5 font-medium text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
+        <div ref={headerNavRef} className="relative">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
+            <Link
+              href="/"
+              className="flex shrink-0 items-center gap-2 rounded-lg px-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5EFE3]"
             >
-              Home
-            </a>
-            {hasHowItWorksSection ? (
+              <Layers className="h-5 w-5 text-[#E8DFEF]" aria-hidden="true" />
+              <span className="font-serif text-base sm:text-lg font-semibold tracking-tight text-[#F5EFE3]">
+                BriefReady
+              </span>
+            </Link>
+
+            <nav
+              aria-label="Landing sections"
+              className="hidden lg:flex items-center gap-1 text-sm"
+            >
               <a
-                href="#how-it-works"
+                href="#top"
+                className="rounded-full bg-[#5A3F73]/75 px-3.5 py-1.5 font-medium text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
+              >
+                Home
+              </a>
+              {hasHowItWorksSection ? (
+                <a
+                  href="#how-it-works"
+                  className="rounded-full px-3.5 py-1.5 font-medium text-[#C9BFD3] transition-colors hover:text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
+                >
+                  How It Works
+                </a>
+              ) : null}
+              <a
+                href="#features"
                 className="rounded-full px-3.5 py-1.5 font-medium text-[#C9BFD3] transition-colors hover:text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
               >
-                How It Works
+                Features
               </a>
-            ) : null}
-            <a
-              href="#features"
-              className="rounded-full px-3.5 py-1.5 font-medium text-[#C9BFD3] transition-colors hover:text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
-            >
-              Features
-            </a>
-            <a
-              href="#use-cases"
-              className="rounded-full px-3.5 py-1.5 font-medium text-[#C9BFD3] transition-colors hover:text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
-            >
-              Use Cases
-            </a>
-          </nav>
+              <a
+                href="#use-cases"
+                className="rounded-full px-3.5 py-1.5 font-medium text-[#C9BFD3] transition-colors hover:text-[#F5EFE3] focus-visible:outline-2 focus-visible:outline-[#F5EFE3]"
+              >
+                Use Cases
+              </a>
+            </nav>
 
-          <nav
-            aria-label="Primary navigation"
-            className="flex shrink-0 items-center gap-3"
-          >
-            <Link
-              href="/workspace"
-              className="rounded-md px-1.5 py-1 text-xs sm:text-sm font-medium text-[#E8DFEF] underline-offset-4 hover:text-[#FFFCF7] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5EFE3]"
+            <nav
+              aria-label="Primary navigation"
+              className="flex shrink-0 items-center gap-2 sm:gap-3"
             >
-              Open Workspace
-            </Link>
-            <span
-              aria-hidden="true"
-              className="hidden sm:inline-block h-4 w-px bg-[#F5EFE3]/20"
-            />
-            <Button
-              asChild
-              size="sm"
-              className="bg-[#FFFCF7] text-[#282331] font-semibold hover:bg-[#F5EFE3] focus-visible:outline-[#F5EFE3]"
-            >
-              <Link href="/new" aria-label="New Brief">
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">New Brief</span>
+              <Link
+                href="/workspace"
+                className="hidden sm:inline-block rounded-md px-1.5 py-1 text-sm font-medium text-[#E8DFEF] underline-offset-4 hover:text-[#FFFCF7] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5EFE3]"
+              >
+                Open Workspace
               </Link>
-            </Button>
-          </nav>
+              <span
+                aria-hidden="true"
+                className="hidden sm:inline-block h-4 w-px bg-[#F5EFE3]/20"
+              />
+              <Button
+                asChild
+                size="sm"
+                className="bg-[#FFFCF7] text-[#282331] font-semibold hover:bg-[#F5EFE3] focus-visible:outline-[#F5EFE3]"
+              >
+                <Link href="/new" aria-label="New Brief">
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  <span className="hidden min-[380px]:inline">New Brief</span>
+                </Link>
+              </Button>
+              <button
+                type="button"
+                aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="hero-mobile-menu"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-lg border border-[#F5EFE3]/25 bg-[#352646]/70 text-[#F5EFE3] transition-colors hover:bg-[#49345D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5EFE3] cursor-pointer"
+              >
+                {mobileMenuOpen ? (
+                  <X className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+            </nav>
+          </div>
+
+          {/* Smooth Animated Mobile / Tablet Hamburger Drawer */}
+          <div
+            id="hero-mobile-menu"
+            className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+              mobileMenuOpen
+                ? "grid-rows-[1fr] opacity-100 mt-3"
+                : "grid-rows-[0fr] opacity-0 pointer-events-none"
+            }`}
+            aria-hidden={!mobileMenuOpen}
+          >
+            <div className="overflow-hidden">
+              <nav
+                aria-label="Mobile sections"
+                className="flex flex-col gap-1 rounded-[14px] border border-[#F5EFE3]/20 bg-[#231930]/95 p-3 shadow-lg backdrop-blur"
+              >
+                <a
+                  href="#top"
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#F5EFE3] hover:bg-[#49345D]/70"
+                >
+                  Home
+                </a>
+                {hasHowItWorksSection ? (
+                  <a
+                    href="#how-it-works"
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#E8DFEF] hover:bg-[#49345D]/70"
+                  >
+                    How It Works
+                  </a>
+                ) : null}
+                <a
+                  href="#features"
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#E8DFEF] hover:bg-[#49345D]/70"
+                >
+                  Features
+                </a>
+                <a
+                  href="#use-cases"
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#E8DFEF] hover:bg-[#49345D]/70"
+                >
+                  Use Cases
+                </a>
+                <div className="my-1 border-t border-[#F5EFE3]/15" />
+                <Link
+                  href="/workspace"
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#FFFCF7] hover:bg-[#49345D]/70"
+                >
+                  Open Workspace
+                </Link>
+              </nav>
+            </div>
+          </div>
         </div>
 
         {/* Two-Column Hero Content */}
-        <div className="hero-entrance mt-8 lg:mt-14 grid gap-10 lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] lg:items-center lg:gap-12">
+        <div className="hero-entrance mt-6 sm:mt-8 lg:mt-14 grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] lg:items-center lg:gap-12">
           {/* Left column (~45%): Headline, supporting copy, CTAs, feature bullets */}
-          <div className="min-w-0 space-y-5">
+          <div className="min-w-0 space-y-4 sm:space-y-5">
             <div className="flex items-center gap-3">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#C9BFD3]">
+              <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-[#C9BFD3]">
                 Project brief review
               </p>
               <span
                 aria-hidden="true"
-                className="h-px w-16 bg-[#C9BFD3]/40"
+                className="h-px w-12 sm:w-16 bg-[#C9BFD3]/40"
               />
             </div>
 
-            <h1 className="font-serif text-[36px] leading-[1.08] font-semibold tracking-tight text-[#F5EFE3] lg:text-[56px] lg:leading-[1.05]">
+            <h1 className="font-serif text-[clamp(2rem,1.45rem+2.7vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-[#F5EFE3] lg:leading-[1.05]">
               Clarity before commitment.
             </h1>
 
-            <p className="max-w-lg font-sans text-base leading-relaxed text-[#C9BFD3]">
+            <p className="max-w-lg font-sans text-[clamp(0.95rem,0.9rem+0.25vw,1.0625rem)] leading-relaxed text-[#C9BFD3]">
               Paste a client&apos;s request. See what&apos;s confirmed,
               what&apos;s unclear and what&apos;s missing before you quote.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <Button
                 asChild
                 size="lg"
-                className="bg-[#FFFCF7] text-[#282331] font-semibold shadow-sm hover:bg-[#F5EFE3] focus-visible:outline-[#F5EFE3]"
+                className="w-full min-[400px]:w-auto bg-[#FFFCF7] text-[#282331] font-semibold shadow-sm hover:bg-[#F5EFE3] focus-visible:outline-[#F5EFE3]"
               >
                 <Link href="/workspace">
                   <Sparkles
@@ -211,7 +319,7 @@ export function HeroSection({
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-[#F5EFE3]/30 bg-[#352646]/70 text-[#F5EFE3] hover:bg-[#49345D] hover:text-[#FFFCF7] focus-visible:outline-[#F5EFE3]"
+                  className="w-full min-[400px]:w-auto border-[#F5EFE3]/30 bg-[#352646]/70 text-[#F5EFE3] hover:bg-[#49345D] hover:text-[#FFFCF7] focus-visible:outline-[#F5EFE3]"
                 >
                   <a href="#how-it-works">
                     <PlayCircle className="h-4 w-4" aria-hidden="true" />
@@ -270,11 +378,11 @@ export function HeroSection({
             {/* Subtle rotated purple backing layers */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#E8DFEF]/15 bg-[#533A6B]/45 -rotate-2"
+              className="pointer-events-none hidden sm:block absolute inset-3 rounded-[18px] border border-[#E8DFEF]/15 bg-[#533A6B]/45 -rotate-2"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#E8DFEF]/15 bg-[#3D2B52]/55 rotate-1"
+              className="pointer-events-none hidden sm:block absolute inset-3 rounded-[18px] border border-[#E8DFEF]/15 bg-[#3D2B52]/55 rotate-1"
             />
 
             {/* Foreground white/cream Example card */}
@@ -283,19 +391,19 @@ export function HeroSection({
               onMouseLeave={() => setHoverKey(null)}
             >
               {/* Card top bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4DDD0] bg-[#F5EFE3]/70 px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4DDD0] bg-[#F5EFE3]/70 px-3.5 py-2.5 sm:px-5 sm:py-3">
                 <div className="flex items-center gap-2">
                   <FileText
-                    className="h-4 w-4 text-[#49345D]"
+                    className="h-4 w-4 shrink-0 text-[#49345D]"
                     aria-hidden="true"
                   />
                   <span className="text-xs font-semibold uppercase tracking-widest text-[#49345D]">
                     Example
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8DFEF] px-2.5 py-1 text-[11px] font-medium text-[#49345D]">
-                  <MousePointerClick className="h-3 w-3" aria-hidden="true" />
-                  Hover, focus, or tap a result
+                <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#E8DFEF] px-2.5 py-1 text-[11px] font-medium text-[#49345D]">
+                  <MousePointerClick className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <span>Hover, focus, or tap a result</span>
                 </span>
               </div>
 

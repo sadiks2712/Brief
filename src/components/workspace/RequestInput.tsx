@@ -230,11 +230,11 @@ export function RequestInput({
         {apiError ? (
           <div
             role="alert"
-            className="flex items-start justify-between gap-3 rounded-lg border border-missing/30 bg-missing-bg px-3 py-2.5 text-sm text-missing"
+            className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-missing/30 bg-missing-bg px-3 py-2.5 text-sm text-missing"
           >
-            <div className="flex items-start gap-2">
+            <div className="flex min-w-0 items-start gap-2">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{apiError.message}</span>
+              <span className="break-words">{apiError.message}</span>
             </div>
             {apiError.retryable ? (
               <Button

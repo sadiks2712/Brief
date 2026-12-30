@@ -58,7 +58,7 @@ export function ContradictionList({
                       multipleMatches: ev.multipleMatches,
                     })
                   }
-                  className="flex items-start gap-2 rounded-lg border border-border bg-background p-2.5 text-left text-xs text-foreground transition-colors hover:bg-accent/50 cursor-pointer"
+                  className="flex max-w-full items-start gap-2 rounded-lg border border-border bg-background p-2.5 text-left text-xs text-foreground whitespace-normal break-words [overflow-wrap:anywhere] transition-colors hover:bg-accent/50 cursor-pointer"
                 >
                   <Quote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                   <span>&ldquo;{ev.quote}&rdquo;</span>

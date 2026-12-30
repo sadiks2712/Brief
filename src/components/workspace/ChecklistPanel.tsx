@@ -142,7 +142,7 @@ export function ChecklistPanel({
             </div>
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto]">
+          <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
             <Input
               aria-label="New deliverable item title"
               placeholder="Add deliverable or task..."
@@ -154,6 +154,7 @@ export function ChecklistPanel({
                   handleAdd();
                 }
               }}
+              className="min-w-0"
             />
             <select
               aria-label="New deliverable category"
@@ -161,7 +162,7 @@ export function ChecklistPanel({
               onChange={(e) =>
                 setNewCategory(e.target.value as RequirementCategory)
               }
-              className="h-10 rounded-lg border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+              className="h-10 w-full sm:w-auto rounded-lg border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-primary"
             >
               {REQUIREMENT_CATEGORIES.filter((c) => c !== "exclusion").map(
                 (cat) => (
@@ -206,7 +207,7 @@ export function ChecklistPanel({
                       onChange={(e) =>
                         setEditing({ ...editing, title: e.target.value })
                       }
-                      className="flex-1"
+                      className="min-w-0 flex-1 basis-40"
                     />
                     <select
                       aria-label="Edit deliverable category"
@@ -217,7 +218,7 @@ export function ChecklistPanel({
                           category: e.target.value as RequirementCategory,
                         })
                       }
-                      className="h-10 rounded-lg border border-border bg-background px-3 text-sm text-foreground"
+                      className="h-10 max-w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground"
                     >
                       {REQUIREMENT_CATEGORIES.filter(
                         (c) => c !== "exclusion"
@@ -241,19 +242,19 @@ export function ChecklistPanel({
                     </Button>
                   </div>
                 ) : (
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-3">
+                  <div className="flex items-start justify-between gap-2 sm:gap-3">
+                    <div className="flex min-w-0 items-start gap-3">
                       <input
                         type="checkbox"
                         aria-label={`Mark "${item.title}" complete`}
                         checked={item.completed}
                         onChange={() => handleToggle(item.id)}
-                        className="mt-1 h-4 w-4 accent-confirmed cursor-pointer"
+                        className="mt-1 h-4 w-4 shrink-0 accent-confirmed cursor-pointer"
                       />
-                      <div className="space-y-1">
+                      <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className={`text-sm font-medium ${
+                            className={`text-sm font-medium break-words ${
                               item.completed
                                 ? "line-through text-muted-foreground"
                                 : "text-foreground"
@@ -269,9 +270,9 @@ export function ChecklistPanel({
                           ) : null}
                         </div>
                         {item.sourceQuote ? (
-                          <p className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                            <Quote className="h-3 w-3" aria-hidden="true" />
-                            &ldquo;{item.sourceQuote}&rdquo;
+                          <p className="inline-flex max-w-full items-start gap-1 text-xs text-muted-foreground break-words">
+                            <Quote className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                            <span>&ldquo;{item.sourceQuote}&rdquo;</span>
                           </p>
                         ) : null}
                       </div>

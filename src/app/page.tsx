@@ -50,14 +50,14 @@ export default function HomePage() {
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-5xl flex-1 px-6 py-14 space-y-16"
+        className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-14 space-y-12 sm:space-y-16"
       >
         {/* One example of an unclear request with its analysed result */}
-        <section className="space-y-6" aria-labelledby="example-heading">
+        <section className="space-y-5 sm:space-y-6" aria-labelledby="example-heading">
           <div className="space-y-2">
             <h2
               id="example-heading"
-              className="font-serif text-2xl font-semibold text-primary sm:text-3xl"
+              className="font-serif text-[clamp(1.375rem,1.1rem+1.1vw,1.875rem)] font-semibold text-primary leading-snug"
             >
               See how BriefReady audits an unclear request
             </h2>
@@ -147,12 +147,12 @@ export default function HomePage() {
         {/* How it works */}
         <section
           id="how-it-works"
-          className="space-y-6"
+          className="space-y-5 sm:space-y-6"
           aria-labelledby="how-heading"
         >
           <h2
             id="how-heading"
-            className="font-serif text-2xl font-semibold text-primary sm:text-3xl"
+            className="font-serif text-[clamp(1.375rem,1.1rem+1.1vw,1.875rem)] font-semibold text-primary leading-snug"
           >
             How BriefReady works
           </h2>
@@ -203,13 +203,13 @@ export default function HomePage() {
         {/* Reliability Safeguards (P2) */}
         <section
           id="features"
-          className="space-y-6"
+          className="space-y-5 sm:space-y-6"
           aria-labelledby="safeguards-heading"
         >
           <div className="space-y-2">
             <h2
               id="safeguards-heading"
-              className="font-serif text-2xl font-semibold text-primary sm:text-3xl"
+              className="font-serif text-[clamp(1.375rem,1.1rem+1.1vw,1.875rem)] font-semibold text-primary leading-snug"
             >
               Built for evidence, not guesswork
             </h2>
@@ -264,11 +264,11 @@ export default function HomePage() {
         </section>
 
         {/* Try Sample Scenarios (P2) */}
-        <section className="space-y-6" aria-labelledby="samples-heading">
+        <section className="space-y-5 sm:space-y-6" aria-labelledby="samples-heading">
           <div className="space-y-2">
             <h2
               id="samples-heading"
-              className="font-serif text-2xl font-semibold text-primary sm:text-3xl"
+              className="font-serif text-[clamp(1.375rem,1.1rem+1.1vw,1.875rem)] font-semibold text-primary leading-snug"
             >
               Try a sample client request
             </h2>
@@ -277,7 +277,7 @@ export default function HomePage() {
               workspace. Demo mode runs offline with no API key required.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {SAMPLE_REQUESTS.map((sample) => (
               <Card key={sample.id} className="flex flex-col justify-between bg-secondary/35">
                 <CardHeader className="pb-2">
@@ -288,10 +288,15 @@ export default function HomePage() {
                     &ldquo;{sample.text}&rdquo;
                   </p>
                   <div>
-                    <Button asChild size="sm" variant="outline">
+                    <Button
+                      asChild
+                      size="sm"
+                      variant="outline"
+                      className="w-full sm:w-auto whitespace-normal text-center h-auto min-h-8 py-1.5"
+                    >
                       <Link href={`/workspace?sample=${sample.id}`}>
                         Open sample in workspace
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       </Link>
                     </Button>
                   </div>
@@ -363,16 +368,16 @@ export default function HomePage() {
         </section>
 
         {/* Call to action */}
-        <section className="rounded-[12px] border border-border bg-secondary/60 p-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h2 className="font-serif text-2xl font-semibold text-primary">
+        <section className="rounded-[12px] border border-border bg-secondary/60 p-5 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1 min-w-0">
+            <h2 className="font-serif text-[clamp(1.25rem,1.05rem+0.9vw,1.5rem)] font-semibold text-primary leading-snug">
               Ready for clarity before you commit?
             </h2>
             <p className="text-sm text-muted-foreground">
               Try a sample request in Demo mode or analyze your own client brief.
             </p>
           </div>
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="w-full sm:w-auto">
             <Link href="/workspace">
               Launch Workspace
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -381,8 +386,8 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="bg-dark-surface text-muted-on-dark px-6 py-8">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 text-xs">
+      <footer className="bg-dark-surface text-muted-on-dark px-4 py-7 sm:px-6 sm:py-8">
+        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-2 sm:flex-row sm:items-center sm:gap-4 text-xs">
           <span>
             <strong className="text-on-dark">BriefReady</strong> — Clarity
             Before Commitment

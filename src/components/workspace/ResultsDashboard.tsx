@@ -26,13 +26,13 @@ export function ResultsDashboard({
 
   return (
     <div className="space-y-6" data-testid="results-dashboard">
-      <div className="rounded-[12px] border border-border bg-secondary/50 p-4 space-y-3">
+      <div className="rounded-[12px] border border-border bg-secondary/50 p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="font-serif text-xl font-semibold text-primary">
+          <div className="min-w-0">
+            <h2 className="font-serif text-[clamp(1.125rem,1rem+0.6vw,1.35rem)] font-semibold text-primary break-words">
               {analysis.projectTitle}
             </h2>
-            <p className="text-sm text-muted-foreground">{analysis.overview}</p>
+            <p className="text-sm text-muted-foreground break-words">{analysis.overview}</p>
           </div>
           {analysis.analysisMode === "demo" ? (
             <Badge variant="lavender" data-testid="demo-mode-badge">

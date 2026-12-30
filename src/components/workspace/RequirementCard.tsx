@@ -93,9 +93,9 @@ export function RequirementCard({
                   onClick={() =>
                     onSelectEvidence(toHighlightSelection(item.title, ev))
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-primary/25 bg-accent/60 px-2.5 py-1.5 text-left text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
+                  className="inline-flex max-w-full items-start gap-1.5 rounded-lg border border-primary/25 bg-accent/60 px-2.5 py-1.5 text-left text-xs font-medium text-foreground whitespace-normal break-words [overflow-wrap:anywhere] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
                 >
-                  <Quote className="h-3 w-3 shrink-0 text-primary" aria-hidden="true" />
+                  <Quote className="mt-0.5 h-3 w-3 shrink-0 text-primary" aria-hidden="true" />
                   <span>&ldquo;{ev.quote}&rdquo;</span>
                   {ev.multipleMatches ? (
                     <span className="text-[11px] font-semibold text-unclear">
@@ -108,7 +108,7 @@ export function RequirementCard({
           </div>
         ) : null}
 
-        <div className="flex items-center justify-between border-t border-border pt-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5">
           <label className="inline-flex items-center gap-2 text-xs font-medium text-foreground cursor-pointer select-none">
             <input
               type="checkbox"

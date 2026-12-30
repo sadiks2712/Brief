@@ -61,9 +61,9 @@ export function AmbiguityPanel({
                         multipleMatches: amb.evidence[0].multipleMatches,
                       })
                     }
-                    className="inline-flex items-center gap-1 rounded bg-accent px-2 py-0.5 text-sm font-semibold text-primary hover:bg-accent/80 cursor-pointer"
+                    className="inline-flex max-w-full items-start gap-1 rounded bg-accent px-2 py-0.5 text-left text-sm font-semibold text-primary whitespace-normal break-words [overflow-wrap:anywhere] hover:bg-accent/80 cursor-pointer"
                   >
-                    <Quote className="h-3 w-3" aria-hidden="true" />
+                    <Quote className="mt-1 h-3 w-3 shrink-0" aria-hidden="true" />
                     &ldquo;{amb.phrase}&rdquo;
                   </button>
                 ) : (

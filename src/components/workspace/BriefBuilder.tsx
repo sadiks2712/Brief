@@ -352,7 +352,7 @@ export function BriefBuilder({
                                   text: e.target.value,
                                 })
                               }
-                              className="flex-1"
+                              className="min-w-0 flex-1 basis-44"
                             />
                             <Button
                               type="button"
@@ -373,15 +373,15 @@ export function BriefBuilder({
                           </div>
                         ) : (
                           <div className="flex items-start justify-between gap-3">
-                            <div className="space-y-1">
+                            <div className="min-w-0 space-y-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-sm font-medium text-foreground">
+                                <span className="text-sm font-medium text-foreground break-words [overflow-wrap:anywhere]">
                                   {entry.text}
                                 </span>
                                 <EntrySourceBadge source={entry.source} />
                               </div>
                               {entry.quotes.length > 0 ? (
-                                <p className="text-xs text-muted-foreground">
+                                <p className="text-xs text-muted-foreground break-words [overflow-wrap:anywhere]">
                                   Quote:{" "}
                                   {entry.quotes.map((q) => `"${q}"`).join("; ")}
                                 </p>
@@ -424,7 +424,7 @@ export function BriefBuilder({
                   })}
                 </ul>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
                   <Input
                     aria-label={`Add user-added item to ${sec.label}`}
                     placeholder={`Add ${sec.label.toLowerCase()} note (marked User-added)...`}
@@ -441,6 +441,7 @@ export function BriefBuilder({
                         handleAddEntry(sec.key);
                       }
                     }}
+                    className="min-w-0 flex-1 basis-48"
                   />
                   <Button
                     type="button"

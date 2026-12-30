@@ -123,7 +123,7 @@ export function HighlightedRequest({
       ) : null}
 
       <div
-        className="rounded-[12px] border border-border bg-background p-4 text-sm leading-relaxed text-foreground whitespace-pre-wrap break-words"
+        className="rounded-[12px] border border-border bg-background p-3.5 sm:p-4 text-sm leading-relaxed text-foreground whitespace-pre-wrap break-words [overflow-wrap:anywhere]"
         data-testid="highlighted-request-text"
       >
         {segments.map((seg, i) =>
